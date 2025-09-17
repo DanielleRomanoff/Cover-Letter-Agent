@@ -1,12 +1,14 @@
 import streamlit as st
+import sys
+import os
+sys.path.append(os.path.dirname(__file__))
 
+from parser.jd_parser import extract_keywords
+from parser.resume_parser import extract_experience
+from matcher.semantic_matcher import match_resume_to_jd
+from composer.letter_writer import generate_letter
+from composer.tone_modulator import select_template
 from utils.ats_optimizer import inject_keywords, score_alignment
-from cover_letter_agent.parser.jd_parser import extract_keywords
-from cover_letter_agent.parser.resume_parser import extract_experience
-from cover_letter_agent.matcher.semantic_matcher import match_resume_to_jd
-from cover_letter_agent.composer.letter_writer import generate_letter
-from cover_letter_agent.composer.tone_modulator import select_template
-from cover_letter_agent.utils.ats_optimizer import inject_keywords, score_alignment
 
 st.title("Tailored Cover Letter Agent")
 
